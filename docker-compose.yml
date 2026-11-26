@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    ports:
+      - "127.0.0.1:${STN_PORT:-8080}:8080"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: tests
+    init: true
