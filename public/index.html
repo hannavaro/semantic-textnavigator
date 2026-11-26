@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semantic TextNavigator</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#registry">
+        <img src="/favicon.svg" alt="" width="34" height="34">
+        <span>Semantic<span class="brand-line">TextNavigator</span></span>
+      </a>
+      <nav aria-label="Разделы">
+        <a href="#registry" data-page="registry"><span data-icon="grid"></span>Договоры</a>
+        <a href="#documents" data-page="documents"><span data-icon="files"></span>Документы<span id="nav-count" class="nav-count" hidden></span></a>
+        <a href="#queries" data-page="queries"><span data-icon="search"></span>Быстрые запросы</a>
+      </nav>
+      <div class="side-foot"><span data-icon="shield"></span>Локальная обработка</div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="crumb"><span>Закупки</span><span data-icon="chevron"></span><strong id="crumb-page">Договоры</strong></div>
+        <button class="button button-quiet" id="demo-top" type="button"><span data-icon="flask"></span>Учебный комплект</button>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class="page-head">
+          <div><h1 id="page-title">Реестр договоров</h1><p id="page-description"></p></div>
+          <div class="page-actions">
+            <label class="date-control"><span>Дата проверки</span><input type="date" id="as-of" min="1000-01-01" max="9999-12-31" required></label>
+            <button class="button primary" id="open-upload" type="button"><span data-icon="upload"></span>Загрузить документы</button>
+          </div>
+        </div>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <div id="page-content"></div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="upload-dialog" class="modal" aria-labelledby="upload-title">
+    <header class="dialog-head"><h2 id="upload-title">Комплект документов</h2><button class="icon-button" type="button" data-close aria-label="Закрыть"><span data-icon="close"></span></button></header>
+    <div class="dialog-body">
+      <input type="file" id="file-input" accept=".txt,text/plain" multiple hidden>
+      <button class="drop-area" id="drop-area" type="button">
+        <span data-icon="upload"></span>
+        <strong>Перетащите TXT-файлы или выберите их</strong>
+        <span>До 30 файлов · до 1 МиБ каждый · до 8 МиБ всего</span>
+      </button>
+      <div id="upload-feedback" class="upload-feedback" role="status" aria-live="polite"></div>
+      <div id="queue"></div>
+    </div>
+    <footer class="dialog-foot">
+      <button class="button button-quiet" id="clear-queue" type="button"><span data-icon="trash"></span>Очистить набор</button>
+      <button class="button primary" id="analyse-queue" type="button">Применить комплект</button>
+    </footer>
+  </dialog>
+
+  <dialog id="contract-dialog" class="drawer" aria-labelledby="contract-title">
+    <header class="dialog-head"><h2 id="contract-title">Договор</h2><button class="icon-button" type="button" data-close aria-label="Закрыть"><span data-icon="close"></span></button></header>
+    <div class="dialog-body" id="contract-content"></div>
+  </dialog>
+
+  <dialog id="source-dialog" class="drawer source-drawer" aria-labelledby="source-title">
+    <header class="dialog-head"><h2 id="source-title">Первоисточник</h2><button class="icon-button" type="button" data-close aria-label="Закрыть"><span data-icon="close"></span></button></header>
+    <div id="source-meta" class="source-meta"></div>
+    <div id="source-content" class="dialog-body source-content" tabindex="0" aria-label="Оригинальный текст документа"></div>
+  </dialog>
+</body>
+</html>
